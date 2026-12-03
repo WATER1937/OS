@@ -1,4 +1,4 @@
-# 24301006 黄飞鹏 2026-11-25
+# 24301006 黄飞鹏 2026-12-03
 TARGET := riscv64gc-unknown-none-elf
 MODE := release
 APP_DIR := src/bin
@@ -10,15 +10,15 @@ BINS := $(patsubst $(APP_DIR)/%.rs, $(TARGET_DIR)/%.bin, $(APPS))
 OBJDUMP := rust-objdump --arch-name=riscv64
 OBJCOPY := rust-objcopy --binary-architecture=riscv64
 
-elf:
-	@cargo build --release
-	@echo $(APPS)
-	@echo $(ELFS)
-	@echo $(BINS)
+elf: $(APPS)
+	@python3 build.py
 
 binary: elf
 	$(foreach elf, $(ELFS), $(OBJCOPY) $(elf) --strip-all -O binary $(patsubst $(TARGET_DIR)/%, $(TARGET_DIR)/%.bin, $(elf));)
 
 build: binary
 
-.PHONY: elf binary build
+clean:
+	@cargo clean
+
+.PHONY: elf binary build clean
