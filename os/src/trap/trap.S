@@ -1,4 +1,4 @@
-# 24301006 黄飞鹏 2026-11-25
+# 24301006 黄飞鹏 2026-12-03
 .altmacro
 
 .macro SAVE_GP n
@@ -43,9 +43,8 @@ __alltraps:
     call trap_handler
 
 __restore:
-    # case1: start running app by __restore
-    # case2: back to U after handling trap
-    mv sp, a0
+    # 多道程序下不再需要 mv sp, a0：任务切换(__switch)已保证 sp 指向正确的 TrapContext
+    # mv sp, a0
     # now sp->kernel stack(after allocated), sscratch->user stack
     # restore sstatus/sepc
     ld t0, 32*8(sp)
