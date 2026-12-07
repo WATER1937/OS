@@ -1,4 +1,4 @@
-// 24301006 黄飞鹏 2026-12-03
+// 24301006 黄飞鹏 2026-12-07
 #![no_std]
 #![feature(linkage)]
 
@@ -12,6 +12,7 @@ use syscall::*;
 pub fn write(fd: usize, buf: &[u8]) -> isize { sys_write(fd, buf) }
 pub fn exit(exit_code: i32) -> isize { sys_exit(exit_code) }
 pub fn yield_() -> isize { sys_yield() }
+pub fn get_time() -> isize { sys_get_time() }
 
 fn clear_bss() {
     extern "C" {

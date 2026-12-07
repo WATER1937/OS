@@ -1,4 +1,4 @@
-// 24301006 黄飞鹏 2026-12-03
+// 24301006 黄飞鹏 2026-12-07
 #![no_std]
 #![no_main]
 
@@ -13,6 +13,7 @@ mod trap;
 mod loader;
 mod config;
 mod task;
+mod timer;
 
 global_asm!(include_str!("entry.asm"));
 global_asm!(include_str!("link_app.S"));
@@ -32,6 +33,8 @@ pub fn rust_main() -> ! {
     clear_bss();
     println!("[kernel] Hello, world!");
     trap::init();
+    trap::enable_timer_interrupt();
+    timer::set_next_trigger();
     loader::load_apps();
     task::run_first_task();
     panic!("Unreachable in rust_main!");

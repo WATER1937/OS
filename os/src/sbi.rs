@@ -1,4 +1,4 @@
-// 24301006 黄飞鹏 2026-11-16
+// 24301006 黄飞鹏 2026-12-07
 #![allow(unused)]
 
 use core::arch::asm;
@@ -26,6 +26,10 @@ fn sbi_call(which: usize, arg0: usize, arg1: usize, arg2: usize) -> usize {
         );
     }
     ret
+}
+
+pub fn set_timer(timer: usize) {
+    sbi_call(SBI_SET_TIMER, timer, 0, 0);
 }
 
 pub fn console_putchar(c: usize) {
